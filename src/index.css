@@ -1,0 +1,155 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --card-bg: #fafafa;
+  --border: #e5e4e7;
+  --accent: #aa3bff;
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 16px/150% var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --card-bg: #1e2028;
+    --border: #2e303a;
+    --accent: #c084fc;
+    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Контейнер каруселі (твій <ul>) */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  width: 100vw;
+  min-height: 100svh;
+  
+  /* Магія каруселі на чистому CSS */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+/* Окремий слайд (твій <li>) */
+li {
+  flex: 0 0 100vw;
+  scroll-snap-align: center;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* gap прибрали, щоб не розривало картку на 3 частини */
+  padding: 24px 16px 40px;
+}
+
+/* 1. КАРТИНА */
+li img {
+  order: 1;
+  width: min(92vw, 900px);
+  height: clamp(320px, 55vh, 580px);
+  object-fit: contain;
+  margin-bottom: 24px; /* Відступ тільки між картиною та карткою */
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
+}
+
+/* 2. ЕЛЕГАНТНА КАРТКА ОПИСУ (збираємо <h3>, <p>, <span> в єдиний блок) */
+li h3,
+li p,
+li span {
+  width: 100%;
+  max-width: 680px;
+  background: var(--card-bg);
+  border-inline: 1px solid var(--border);
+  text-align: left;
+  margin: 0;
+}
+
+/* Верхня частина картки: Автор та назва */
+li h3 {
+  order: 2;
+  padding: 24px 28px 6px;
+  border-top: 1px solid var(--border);
+  border-radius: 12px 12px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+/* Середня частина картки: Рік */
+li p {
+  order: 3;
+  padding: 0 28px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  position: relative;
+}
+
+/* Тонка роздільна лінія всередині картки після року */
+li p::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 16px;
+}
+
+/* Нижня частина картки: Опис */
+li span {
+  order: 4;
+  display: block;
+  padding: 0 28px 24px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* Адаптація під мобільні */
+@media (max-width: 640px) {
+  li h3 {
+    padding: 20px 20px 4px;
+    font-size: 19px;
+  }
+  li p {
+    padding: 0 20px 12px;
+  }
+  li span {
+    padding: 0 20px 20px;
+    font-size: 14px;
+  }
+}
